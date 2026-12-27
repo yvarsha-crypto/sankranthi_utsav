@@ -11,5 +11,4 @@ Mouse clicks menus. Tap UP to urge the bulls, LEFT/RIGHT to steer, P to pause, M
 Finish in the top 3 before time runs out to unlock the next level.
 Points: coins x 10, plus 500/300/200 for 1st/2nd/3rd and a level bonus.
 
-## Known limits
-Low-poly shapes; progress is saved on this computer.
+
