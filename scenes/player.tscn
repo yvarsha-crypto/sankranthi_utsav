@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_ctrl"]
+[ext_resource type="Material" path="res://materials/player_kurta.tres" id="2_kurta"]
+[ext_resource type="Material" path="res://materials/player_dhoti.tres" id="3_dhoti"]
+[ext_resource type="Material" path="res://materials/player_skin.tres" id="4_skin"]
+[ext_resource type="Material" path="res://materials/player_hair.tres" id="5_hair"]
+[ext_resource type="Material" path="res://materials/gold_brass.tres" id="6_gold"]
+[ext_resource type="Material" path="res://materials/crimson_cloth.tres" id="7_crimson"]
+[ext_resource type="Material" path="res://materials/wood_dark.tres" id="8_shoe"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.36
+height = 1.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_torso"]
+material = ExtResource("2_kurta")
+size = Vector3(0.46, 0.56, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shawl"]
+material = ExtResource("3_dhoti")
+size = Vector3(0.14, 0.62, 0.31)
+
+[sub_resource type="BoxMesh" id="BoxMesh_waist"]
+material = ExtResource("6_gold")
+size = Vector3(0.47, 0.07, 0.29)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dhoti_skirt"]
+material = ExtResource("2_kurta")
+size = Vector3(0.46, 0.22, 0.28)
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = ExtResource("4_skin")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_hair"]
+material = ExtResource("5_hair")
+radius = 0.205
+height = 0.24
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+material = ExtResource("5_hair")
+radius = 0.024
+height = 0.048
+
+[sub_resource type="SphereMesh" id="SphereMesh_tilak"]
+material = ExtResource("7_crimson")
+radius = 0.022
+height = 0.044
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sleeve"]
+material = ExtResource("2_kurta")
+top_radius = 0.075
+bottom_radius = 0.068
+height = 0.36
+
+[sub_resource type="SphereMesh" id="SphereMesh_hand"]
+material = ExtResource("4_skin")
+radius = 0.06
+height = 0.12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_leg"]
+material = ExtResource("3_dhoti")
+top_radius = 0.092
+bottom_radius = 0.078
+height = 0.52
+
+[sub_resource type="BoxMesh" id="BoxMesh_foot"]
+material = ExtResource("8_shoe")
+size = Vector3(0.12, 0.08, 0.22)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cam"]
+radius = 0.22
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_ctrl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("BoxMesh_torso")
+
+[node name="Shawl" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(0.927184, 0.374607, 0, -0.374607, 0.927184, 0, 0, 0, 1, -0.02, 1.06, 0)
+mesh = SubResource("BoxMesh_shawl")
+
+[node name="Waistband" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+mesh = SubResource("BoxMesh_waist")
+
+[node name="DhotiTop" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+mesh = SubResource("BoxMesh_dhoti_skirt")
+
+[node name="Head" type="MeshInstance3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="Hair" type="MeshInstance3D" parent="Model/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0.01)
+mesh = SubResource("SphereMesh_hair")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.072, 0.02, -0.182)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.072, 0.02, -0.182)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="Tilak" type="MeshInstance3D" parent="Model/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, -0.19)
+mesh = SubResource("SphereMesh_tilak")
+
+[node name="LeftArmPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 1.24, 0)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="Model/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CylinderMesh_sleeve")
+
+[node name="Hand" type="MeshInstance3D" parent="Model/LeftArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39, 0)
+mesh = SubResource("SphereMesh_hand")
+
+[node name="RightArmPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31, 1.24, 0)
+
+[node name="ArmMesh" type="MeshInstance3D" parent="Model/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("CylinderMesh_sleeve")
+
+[node name="Hand" type="MeshInstance3D" parent="Model/RightArmPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39, 0)
+mesh = SubResource("SphereMesh_hand")
+
+[node name="LeftLegPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0.56, 0)
+
+[node name="LegMesh" type="MeshInstance3D" parent="Model/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="Foot" type="MeshInstance3D" parent="Model/LeftLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52, -0.04)
+mesh = SubResource("BoxMesh_foot")
+
+[node name="RightLegPivot" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.56, 0)
+
+[node name="LegMesh" type="MeshInstance3D" parent="Model/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+mesh = SubResource("CylinderMesh_leg")
+
+[node name="Foot" type="MeshInstance3D" parent="Model/RightLegPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52, -0.04)
+mesh = SubResource("BoxMesh_foot")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+shape = SubResource("SphereShape3D_cam")
+spring_length = 6.2
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+current = true
+fov = 62.0
+far = 300.0

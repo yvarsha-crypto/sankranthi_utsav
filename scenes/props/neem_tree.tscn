@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/wood_trunk.tres" id="1_trunk"]
+[ext_resource type="Material" path="res://materials/leaf_green.tres" id="2_leaf"]
+[ext_resource type="Material" path="res://materials/mango_leaf.tres" id="3_leaf_dark"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
+height = 3.2
+radius = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
+material = ExtResource("1_trunk")
+top_radius = 0.3
+bottom_radius = 0.48
+height = 3.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_canopy_main"]
+material = ExtResource("2_leaf")
+radius = 2.3
+height = 3.6
+
+[sub_resource type="SphereMesh" id="SphereMesh_canopy_side"]
+material = ExtResource("3_leaf_dark")
+radius = 1.65
+height = 2.7
+
+[node name="NeemTree" type="StaticBody3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("CylinderShape3D_trunk")
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("CylinderMesh_trunk")
+
+[node name="CanopyCenter" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.7, 0)
+mesh = SubResource("SphereMesh_canopy_main")
+
+[node name="CanopyLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 4.0, 0.7)
+mesh = SubResource("SphereMesh_canopy_side")
+
+[node name="CanopyRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.1, -0.6)
+mesh = SubResource("SphereMesh_canopy_side")
+
+[node name="CanopyBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 4.2, -1.5)
+mesh = SubResource("SphereMesh_canopy_side")
