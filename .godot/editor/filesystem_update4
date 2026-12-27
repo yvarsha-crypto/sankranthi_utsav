@@ -1,0 +1,5 @@
+res://scenes/village.tscn
+res://scripts/challenge_zone.gd
+res://scripts/hud.gd
+res://scripts/main.gd
+res://ui/hud.tscn
